@@ -1,1 +1,48 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-figure: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --color-ink: #16201c;
+  --color-quiet: #55615c;
+  --color-rule: #dbe0dd;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.note {
+  transition: background-color 0.45s ease;
+}
+
+.figure {
+  font-family: var(--font-figure);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+}
+
+dialog::backdrop {
+  background: rgb(10 20 16 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
